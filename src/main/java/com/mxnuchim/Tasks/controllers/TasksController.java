@@ -8,6 +8,7 @@ import com.mxnuchim.Tasks.services.TaskService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -47,6 +48,40 @@ public class TasksController {
         TaskDto result = taskMapper.toDto(createdTask);
 
         return ApiResponse.success("Task Created Successfully!", result);
-
     };
+
+    @GetMapping(path = "/{task_id}")
+    public ApiResponse<TaskDto> getTask(
+            @PathVariable("task_list_id") UUID taskListId,
+            @PathVariable("task_id") UUID taskId
+    ){
+        Task task = taskService.getTask(taskListId, taskId);
+
+        TaskDto taskDto = taskMapper.toDto(task);
+
+        return ApiResponse.success("Task retrieved successfully!",taskDto);
+    }
+
+    @PatchMapping(path = "/{task_id}")
+    public ApiResponse<TaskDto> updateTask(
+            @PathVariable("task_list_id") UUID taskListId,
+            @PathVariable("task_id") UUID taskId,
+            @RequestBody TaskDto taskDto
+    ){
+        Task taskUpdateData = taskMapper.fromDto(taskDto);
+        Task updatedTask = taskService.updateTask(taskListId, taskId, taskUpdateData);
+        TaskDto result = taskMapper.toDto(updatedTask);
+
+        return ApiResponse.success("Task updated successfully!", result);
+    }
+
+    @DeleteMapping(path = "/{task_id}")
+    public ApiResponse<Void> deleteTask(
+            @PathVariable("task_list_id") UUID taskListId,
+            @PathVariable("task_id") UUID taskId
+    ){
+        taskService.deleteTask(taskListId, taskId);
+
+        return ApiResponse.success("Task Deleted Successfully!", null);
+    }
 }

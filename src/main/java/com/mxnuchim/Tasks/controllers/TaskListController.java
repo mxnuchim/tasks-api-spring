@@ -46,18 +46,19 @@ public class TaskListController {
     };
 
     @GetMapping(path = "/{task_list_id}")
-    public ApiResponse<Optional<TaskListDto>> getTaskList(@PathVariable("task_list_id") UUID taskListId){
-        Optional<TaskListDto> result = taskListService.getTaskList(taskListId).map(taskListMapper::toDto);
-
-        return ApiResponse.success("Task List retrieved successfully", result);
-    };
+    public ApiResponse<TaskListDto> getTaskList(@PathVariable("task_list_id") UUID taskListId){
+        // Will throw 404 if not found
+        TaskList taskList = taskListService.getTaskList(taskListId);
+        // Map to DTO
+        TaskListDto taskListDto = taskListMapper.toDto(taskList);
+        return ApiResponse.success("Task List retrieved successfully", taskListDto);
+    }
 
     @PatchMapping(path = "/{task_list_id}")
     public ApiResponse<TaskListDto> updateTaskList(
             @PathVariable("task_list_id") UUID taskListId,
             @RequestBody TaskListDto taskListDto
     ){
-
         TaskList updatedTaskList = taskListService.updateTaskList(taskListId, taskListMapper.fromDto(taskListDto));
 
         return ApiResponse.success("Task List updated successfully", taskListMapper.toDto(updatedTaskList));
