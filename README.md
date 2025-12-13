@@ -93,7 +93,7 @@ The application follows a layered architecture to ensure separation of concerns:
 
 1.  **Clone the repository**
     ```bash
-    git clone [https://github.com/yourusername/tasks-api.git](https://github.com/yourusername/tasks-api.git)
+    git clone [https://github.com/mxnuchim/tasks-api-spring.git](https://github.com/mxnuchim/tasks-api-spring.git)
     cd tasks-api
     ```
 
