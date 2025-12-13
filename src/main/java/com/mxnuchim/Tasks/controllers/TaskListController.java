@@ -51,4 +51,22 @@ public class TaskListController {
 
         return ApiResponse.success("Task List retrieved successfully", result);
     };
+
+    @PatchMapping(path = "/{task_list_id}")
+    public ApiResponse<TaskListDto> updateTaskList(
+            @PathVariable("task_list_id") UUID taskListId,
+            @RequestBody TaskListDto taskListDto
+    ){
+
+        TaskList updatedTaskList = taskListService.updateTaskList(taskListId, taskListMapper.fromDto(taskListDto));
+
+        return ApiResponse.success("Task List updated successfully", taskListMapper.toDto(updatedTaskList));
+    }
+
+    @DeleteMapping(path = "/{task_list_id}")
+    public ApiResponse<Void> deleteTaskList(@PathVariable("task_list_id") UUID taskListId){
+        taskListService.deleteTaskList(taskListId);
+
+        return ApiResponse.success("Task List Deleted Successfully!", null);
+     };
 }
